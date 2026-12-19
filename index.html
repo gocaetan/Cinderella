@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b3c">
+  <title>A nossa pequena aventura</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <span class="star">✦</span>
+      <span>UMA HISTÓRIA SÓ NOSSA</span>
+      <span class="star">✦</span>
+    </header>
+
+    <section id="intro" class="screen">
+      <div class="hero">
+        <p class="eyebrow">Um pequeno conto de fadas</p>
+        <h1>Uma pequena<br><em>aventura</em></h1>
+        <p class="intro-copy">Hoje, cada lugar guarda uma pista. E cada pista aproxima-nos de uma surpresa.</p>
+        <button id="startBtn" class="primary-btn">Começar a aventura <span>→</span></button>
+      </div>
+      <p class="footnote">Segue as pistas. O resto é magia.</p>
+    </section>
+
+    <section id="quest" class="screen hidden">
+      <div class="progress-row">
+        <span id="chapterCount">CAPÍTULO 1</span>
+        <span id="progressText">1 / 5</span>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+
+      <article class="chapter-card">
+        <div class="image-wrap">
+          <img id="placeImage" src="images/vasco-da-gama.jpg" alt="Imagem do local desta etapa">
+          <span class="image-tag">A TUA PRÓXIMA PISTA</span>
+        </div>
+        <div class="chapter-content">
+          <p id="chapterKicker" class="eyebrow">CAPÍTULO I</p>
+          <h2 id="placeName">Centro Vasco da Gama</h2>
+          <p id="clueText" class="clue"></p>
+          <div class="location-status">
+            <span id="statusDot" class="status-dot"></span>
+            <p id="statusText">À espera que chegues a este lugar…</p>
+          </div>
+          <p id="gpsHelp" class="gps-help">Permite o acesso à localização para desbloquear a próxima pista quando chegares à zona.</p>
+          <button id="gpsBtn" class="primary-btn">Ativar localização <span>⌖</span></button>
+          <button id="nextBtn" class="secondary-btn hidden">Continuar <span>→</span></button>
+        </div>
+      </article>
+      <button id="resetBtn" class="reset-btn" type="button">Reiniciar aventura (teste)</button>
+    </section>
+
+    <section id="ending" class="screen hidden">
+      <div class="ending-card">
+        <div class="sparkles">✧ ✦ ✧</div>
+        <p class="eyebrow">O último capítulo</p>
+        <h1>Chegámos<br><em>ao fim?</em></h1>
+        <p class="ending-copy">Talvez esta aventura termine aqui. Mas há uma história que eu gostava muito de começar contigo.</p>
+        <div class="big-question">Queres ser a minha namorada?</div>
+        <p class="ending-heart">♡</p>
+      </div>
+    </section>
+    <footer>Feito com carinho <span>♡</span></footer>
+  </main>
+</body>
+</html>
