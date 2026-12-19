@@ -8,16 +8,16 @@
 const chapters = [
   {
     name: "Centro Vasco da Gama",
-    image: "images/vasco-da-gama.jpg",
-    clue: "Todas as grandes histórias começam com uma memória. Lembras-te de onde estivemos ontem? É aqui que começa a nossa aventura.",
+    image: "images/Vasco_da_Gama.jpg",
+    clue: "Para o primeiro segredo desvendar, às traseiras do Vasco da Gama deves chegar.",
     // TODO: inserir latitude e longitude do ponto escolhido no centro comercial
     lat: null, lng: null,
     radius: 100
   },
   {
     name: "A bandeira de Cabo Verde",
-    image: "images/cabo-verde.jpg",
-    clue: "Dez estrelas, um oceano e uma história que faz parte de ti. Vamos descobrir um bocadinho das tuas raízes.",
+    image: "images/bandeiras.jpeg",
+    clue: "Dez estrelas brilham sobre o mar azul, procura a bandeira que liga o teu coração às tuas origens",
     // TODO: inserir coordenadas do local onde está a bandeira
     lat: null, lng: null,
     radius: 100
@@ -25,7 +25,7 @@ const chapters = [
   {
     name: "Oceanário de Lisboa",
     image: "images/oceanario.jpg",
-    clue: "Agora vamos descobrir um mundo onde vivem milhares de criaturas, sem precisarmos de sair de terra.",
+    clue: "De Cabo Verde saímos para o mar, os Tubarões Azuis vais agora encontrar.,
     // TODO: inserir coordenadas da entrada ou ponto de encontro
     lat: null, lng: null,
     radius: 100
@@ -40,8 +40,8 @@ const chapters = [
   },
   {
     name: "O nosso último destino",
-    image: "images/jardim-final.jpg",
-    clue: "Chegaste ao último destino. Mas a surpresa que procuras não está num mapa. Está à tua espera…",
+    image: "images/jardim-ondas.png",
+    clue: "Como a Cinderela, um sapatinho não te vou calçar, mas um anel que te sirva e uma princesa para sempre vou encontrar. ❤️",
     // TODO: inserir coordenadas do local exato do pedido
     lat: null, lng: null,
     radius: 100
@@ -59,6 +59,10 @@ const startBtn = document.getElementById("startBtn");
 const gpsBtn = document.getElementById("gpsBtn");
 const nextBtn = document.getElementById("nextBtn");
 const resetBtn = document.getElementById("resetBtn");
+const debugBtn = document.getElementById("debugBtn");
+
+// O modo Debug só fica ativo quando o URL termina em ?debug=1
+const debugMode = new URLSearchParams(window.location.search).get("debug") === "1";
 
 function showScreen(screen) {
   [intro, quest, ending].forEach(item => item.classList.add("hidden"));
@@ -68,6 +72,7 @@ function showScreen(screen) {
 function renderChapter() {
   if (currentChapter >= chapters.length) {
     stopWatching();
+    debugBtn.classList.toggle("hidden", !debugMode);
     showScreen(ending);
     return;
   }
@@ -190,6 +195,10 @@ startBtn.addEventListener("click", () => {
 });
 
 gpsBtn.addEventListener("click", startLocationTracking);
+
+debugBtn.addEventListener("click", () => {
+  unlockChapter();
+});
 
 nextBtn.addEventListener("click", () => {
   currentChapter += 1;
